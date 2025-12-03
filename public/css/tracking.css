@@ -1,0 +1,105 @@
+/* Tracking Page Specific Styles */
+
+.tracking-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/images/tracking.JPG');
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.tracking-hero h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.tracking-hero p {
+    font-size: 1.2em;
+}
+
+.tracking-content {
+    padding: 50px 0;
+}
+
+.tracking-form-container {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.tracking-form-container h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+}
+
+#tracking-number {
+    width: 70%;
+    padding: 15px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+}
+
+.cta-button {
+    padding: 15px 20px;
+    font-size: 1em;
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #c9302c;
+}
+
+.tracking-results-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+    .tracking-hero h1 {
+        font-size: 2.5em;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #tracking-number {
+        width: 100%;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .cta-button {
+        width: 100%;
+        border-radius: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tracking-hero h1 {
+        font-size: 2em;
+    }
+}
