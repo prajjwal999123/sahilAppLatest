@@ -23,7 +23,13 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="services.html">Our Services</a></li>
-                    <li><a href="branches.html">Branches</a></li>
+                    <li class="dropdown">
+                        <a href="branches.html" class="dropbtn">Branches <i class="fas fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#booking-branches">Booking Branches</a>
+                            <a href="#delivery-states">Delivery States</a>
+                        </div>
+                    </li>
                     <li><a href="tracking.html">Tracking</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
@@ -42,7 +48,7 @@
     </section>
 
     <main class="branches-content container">
-        <section class="branch-section">
+        <section id="booking-branches" class="branch-section">
             <h2 class="branch-section-title">Booking Branches</h2>
             <p class="section-subtitle">Find a booking branch near you to start your shipment.</p>
             <div class="branches-grid" id="booking-branches-grid">
@@ -50,7 +56,7 @@
             </div>
         </section>
 
-        <section class="branch-section">
+        <section id="delivery-states" class="branch-section">
             <h2 class="branch-section-title">Delivery States</h2>
             <p class="section-subtitle">We deliver to the following states across India.</p>
             <div class="branches-grid" id="delivery-states-grid">

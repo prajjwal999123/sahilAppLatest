@@ -1,55 +1,38 @@
-document.addEventListener('DOMContentLoaded', function () {
-    // Check if Firebase is initialized
-    if (typeof firebase === 'undefined') {
-        console.error('Firebase is not loaded. Make sure you have included the Firebase SDKs.');
-        return;
-    }
-
-    const db = firebase.database();
+document.addEventListener('DOMContentLoaded', () => {
     const trackingForm = document.getElementById('tracking-form');
-    const trackingNumberInput = document.getElementById('tracking-number');
-    const trackingResultsContainer = document.getElementById('tracking-results');
+    const trackingResults = document.getElementById('tracking-results');
 
-    trackingForm.addEventListener('submit', function (e) {
+    trackingForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const trackingNumber = trackingNumberInput.value.trim();
+        const trackingNumber = document.getElementById('tracking-number').value.trim();
 
         if (trackingNumber) {
-            fetchTrackingData(trackingNumber);
+            fetchShipmentDetails(trackingNumber);
         }
     });
 
-    function fetchTrackingData(trackingNumber) {
+    function fetchShipmentDetails(trackingNumber) {
+        const db = firebase.database();
         const shipmentRef = db.ref('shipments/' + trackingNumber);
+
         shipmentRef.on('value', (snapshot) => {
-            const data = snapshot.val();
-            if (data) {
-                displayTrackingData(data);
+            const shipment = snapshot.val();
+            if (shipment) {
+                displayShipmentDetails(shipment);
             } else {
-                displayNotFoundError();
+                trackingResults.innerHTML = '<p>No shipment found with this tracking number.</p>';
             }
-        }, (error) => {
-            console.error('Error fetching tracking data:', error);
-            displayError('Error fetching data. Please try again later.');
         });
     }
 
-    function displayTrackingData(data) {
-        let html = '<h3>Tracking Details</h3>';
-        html += `<p><strong>Status:</strong> ${data.status}</p>`;
-        html += '<p><strong>History:</strong></p><ul>';
-        data.history.forEach(record => {
-            html += `<li>${record.date} - ${record.location}: ${record.status}</li>`;
-        });
-        html += '</ul>';
-        trackingResultsContainer.innerHTML = html;
-    }
-
-    function displayNotFoundError() {
-        trackingResultsContainer.innerHTML = '<p>Tracking number not found. Please check the number and try again.</p>';
-    }
-
-    function displayError(message) {
-        trackingResultsContainer.innerHTML = `<p>${message}</p>`;
+    function displayShipmentDetails(shipment) {
+        let html = `
+            <h2>Shipment Details</h2>
+            <p><strong>Tracking Number:</strong> ${shipment.trackingNumber}</p>
+            <p><strong>Status:</strong> ${shipment.status}</p>
+            <p><strong>Location:</strong> ${shipment.location}</p>
+            <p><strong>Last Updated:</strong> ${new Date(shipment.timestamp).toLocaleString()}</p>
+        `;
+        trackingResults.innerHTML = html;
     }
 });

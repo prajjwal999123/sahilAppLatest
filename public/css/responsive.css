@@ -208,4 +208,31 @@
         grid-template-columns: 1fr;
     }
 
+    /* Hamburger Dropdown */
+    .dropdown .dropbtn {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-content {
+        position: static;
+        display: none;
+        background-color: #f9f9f9;
+        box-shadow: none;
+    }
+
+    .dropdown-content a {
+        color: #333;
+        padding: 10px 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: none;
+    }
+
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+
 }
